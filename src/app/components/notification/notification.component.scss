@@ -1,0 +1,139 @@
+// src/app/components/notification/notification.component.scss
+
+$success-color: #10b981;
+$error-color: #ef4444;
+$info-color: #3b82f6;
+$warning-color: #f59e0b;
+
+.notifications-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 90vw;
+
+  @media (max-width: 599px) {
+    left: 20px;
+    right: 20px;
+    max-width: calc(100vw - 40px);
+  }
+}
+
+.notification {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-left: 4px solid;
+  animation: slideIn 0.3s ease-out;
+  max-width: 400px;
+
+  @media (max-width: 599px) {
+    max-width: 100%;
+    padding: 12px;
+  }
+}
+
+.notification-icon {
+  flex-shrink: 0;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.notification-message {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  @media (max-width: 599px) {
+    font-size: 13px;
+  }
+}
+
+.close-btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin-right: -4px;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+}
+
+// Success Notification
+.notification-success {
+  border-left-color: $success-color;
+
+  .notification-icon {
+    color: $success-color;
+  }
+
+  .notification-message {
+    color: #047857;
+  }
+}
+
+// Error Notification
+.notification-error {
+  border-left-color: $error-color;
+
+  .notification-icon {
+    color: $error-color;
+  }
+
+  .notification-message {
+    color: #b91c1c;
+  }
+}
+
+// Info Notification
+.notification-info {
+  border-left-color: $info-color;
+
+  .notification-icon {
+    color: $info-color;
+  }
+
+  .notification-message {
+    color: #1e40af;
+  }
+}
+
+// Warning Notification
+.notification-warning {
+  border-left-color: $warning-color;
+
+  .notification-icon {
+    color: $warning-color;
+  }
+
+  .notification-message {
+    color: #b45309;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

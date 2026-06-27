@@ -1,0 +1,447 @@
+// src/app/components/task-2-contact-form/contact-list/contact-list.component.scss
+
+$primary-color: #6366f1;
+$danger-color: #ef4444;
+$success-color: #10b981;
+$text-dark: #1f2937;
+$text-light: #6b7280;
+$bg-light: #f9fafb;
+$bg-white: #ffffff;
+$border-color: #e5e7eb;
+
+$mobile: 375px;
+$tablet: 768px;
+$desktop: 1024px;
+
+.contact-list-container {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+
+  @media (min-width: $tablet) {
+    padding: 24px;
+  }
+
+  @media (min-width: $desktop) {
+    padding: 32px;
+  }
+}
+
+.list-card {
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.list-header {
+  background: linear-gradient(135deg, $primary-color 0%, #4f46e5 100%);
+  color: white;
+  padding: 20px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+
+  @media (min-width: $tablet) {
+    padding: 24px 20px;
+  }
+
+  @media (min-width: $desktop) {
+    padding: 28px 24px;
+  }
+}
+
+.header-content {
+  flex: 1;
+}
+
+.list-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+
+  @media (min-width: $tablet) {
+    font-size: 28px;
+  }
+}
+
+.list-subtitle {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  opacity: 0.9;
+
+  @media (min-width: $tablet) {
+    font-size: 14px;
+  }
+}
+
+.refresh-btn {
+  color: white;
+  margin-left: 8px;
+
+  &:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+.search-filter-section {
+  padding: 16px;
+  background: $bg-light;
+  border-bottom: 1px solid $border-color;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 100%;
+
+  @media (min-width: $tablet) {
+    padding: 20px;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+  }
+
+  @media (min-width: $desktop) {
+    padding: 24px;
+    gap: 20px;
+  }
+}
+
+.search-container,
+.filter-container {
+  width: 100%;
+}
+
+.search-field,
+.filter-field {
+  width: 100% !important;
+
+  ::ng-deep {
+    .mat-form-field-label {
+      color: $text-light !important;
+      font-size: 13px !important;
+
+      @media (min-width: $tablet) {
+        font-size: 14px !important;
+      }
+    }
+
+    .mat-input-element {
+      font-size: 13px !important;
+
+      @media (min-width: $tablet) {
+        font-size: 14px !important;
+      }
+    }
+  }
+}
+
+.clear-btn {
+  color: $text-light;
+
+  &:hover {
+    color: $text-dark;
+  }
+}
+
+.table-container {
+  position: relative;
+  padding: 16px;
+  width: 100%;
+  overflow-x: auto;
+
+  @media (min-width: $tablet) {
+    padding: 20px;
+  }
+
+  @media (min-width: $desktop) {
+    padding: 24px;
+  }
+}
+
+.progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+}
+
+/* Desktop Table */
+.desktop-table {
+  width: 100%;
+  border-collapse: collapse;
+  display: none;
+
+  @media (min-width: $tablet) {
+    display: table;
+  }
+
+  th {
+    background: $bg-light;
+    color: $text-dark;
+    font-weight: 600;
+    padding: 12px;
+    text-align: left;
+    border-bottom: 2px solid $border-color;
+    font-size: 13px;
+
+    @media (min-width: $desktop) {
+      padding: 16px;
+      font-size: 14px;
+    }
+
+    &.mat-sort-header-sorted {
+      background: #f3f4f6;
+    }
+  }
+
+  td {
+    padding: 12px;
+    border-bottom: 1px solid $border-color;
+    font-size: 13px;
+    color: $text-dark;
+
+    @media (min-width: $desktop) {
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+  }
+}
+
+.data-row {
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: $bg-light;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+
+  button {
+    color: $primary-color;
+
+    &.delete-btn {
+      color: $danger-color;
+    }
+
+    &:hover:not(:disabled) {
+      background: $bg-light;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+/* Mobile Card View */
+.mobile-list {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+
+  @media (min-width: $tablet) {
+    display: none;
+  }
+}
+
+.contact-card {
+  background: $bg-white;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 12px;
+  transition: all 0.3s ease;
+  width: 100%;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: $primary-color;
+  }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid $border-color;
+  width: 100%;
+}
+
+.card-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: $text-dark;
+  flex: 1;
+  word-break: break-word;
+}
+
+.card-details {
+  margin-bottom: 12px;
+  width: 100%;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 12px;
+  width: 100%;
+
+  @media (min-width: $mobile) {
+    font-size: 13px;
+  }
+}
+
+.detail-label {
+  font-weight: 600;
+  color: $text-light;
+  min-width: 60px;
+}
+
+.detail-value {
+  color: $text-dark;
+  word-break: break-word;
+  flex: 1;
+  text-align: right;
+
+  @media (min-width: $mobile) {
+    text-align: right;
+  }
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+  width: 100%;
+
+  @media (min-width: $mobile) {
+    flex-direction: row;
+  }
+}
+
+.action-btn {
+  flex: 1;
+  height: 36px;
+  font-size: 12px;
+  width: 100%;
+
+  @media (min-width: $mobile) {
+    font-size: 13px;
+    height: 40px;
+  }
+
+  mat-icon {
+    margin-right: 4px;
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+
+  @media (min-width: $tablet) {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  &.active {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  &.inactive {
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: $text-light;
+  width: 100%;
+
+  @media (min-width: $tablet) {
+    padding: 60px 20px;
+  }
+}
+
+.empty-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  opacity: 0.3;
+
+  @media (min-width: $tablet) {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+  }
+}
+
+.empty-state h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  color: $text-dark;
+
+  @media (min-width: $tablet) {
+    font-size: 20px;
+  }
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 13px;
+
+  @media (min-width: $tablet) {
+    font-size: 14px;
+  }
+}
+
+.paginator {
+  background: $bg-light;
+  border-top: 1px solid $border-color;
+  width: 100%;
+}
+
+::ng-deep {
+  .mat-paginator-container {
+    justify-content: center;
+    padding: 8px 16px !important;
+    width: 100% !important;
+
+    @media (min-width: $tablet) {
+      justify-content: space-between;
+      padding: 12px 20px !important;
+    }
+  }
+
+  .mat-paginator-page-size,
+  .mat-paginator-range-actions {
+    margin: 0;
+    font-size: 12px;
+
+    @media (min-width: $tablet) {
+      font-size: 13px;
+    }
+  }
+}

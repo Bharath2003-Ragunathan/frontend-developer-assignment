@@ -1,0 +1,20 @@
+<!-- src/app/components/notification/notification.component.html -->
+
+<div class="notifications-container">
+  <div
+    *ngFor="let notification of notifications"
+    class="notification"
+    [ngClass]="'notification-' + notification.type"
+    [@slideIn]
+  >
+    <mat-icon class="notification-icon">{{ getIcon(notification.type) }}</mat-icon>
+    <span class="notification-message">{{ notification.message }}</span>
+    <button
+      mat-icon-button
+      class="close-btn"
+      (click)="removeNotification(notification.id)"
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+</div>

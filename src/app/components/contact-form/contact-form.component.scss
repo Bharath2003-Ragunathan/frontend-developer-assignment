@@ -1,0 +1,829 @@
+// src/app/components/task-2-contact-form/contact-form/contact-form.component.scss
+
+$primary-color: #6366f1;
+$success-color: #10b981;
+$error-color: #ef4444;
+$text-dark: #1f2937;
+$text-light: #6b7280;
+$bg-light: #f9fafb;
+$border-color: #e5e7eb;
+
+$mobile: 375px;
+$tablet: 768px;
+$desktop: 1024px;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-form-container {
+  width: 100% !important;
+  min-width: 100%;
+  max-width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  margin: 0;
+  display: block;
+
+  @media (max-width: 374px) {
+    padding: 12px;
+  }
+
+  @media (min-width: 375px) and (max-width: 767px) {
+    padding: 16px;
+  }
+
+  @media (min-width: $tablet) and (max-width: 1023px) {
+    padding: 24px 16px;
+  }
+
+  @media (min-width: $desktop) {
+    padding: 32px 24px;
+  }
+
+  @media (min-width: 1440px) {
+    padding: 48px;
+  }
+}
+
+.form-card {
+  width: 100% !important;
+  min-width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+
+  mat-card-header {
+    width: 100%;
+    background: linear-gradient(135deg, $primary-color 0%, #4f46e5 100%);
+    color: white;
+    padding: 24px 16px;
+    display: block;
+
+    @media (max-width: 374px) {
+      padding: 16px 12px;
+    }
+
+    @media (min-width: 375px) and (max-width: 767px) {
+      padding: 20px 16px;
+    }
+
+    @media (min-width: $tablet) {
+      padding: 28px 24px;
+    }
+
+    @media (min-width: $desktop) {
+      padding: 32px 28px;
+    }
+
+    @media (min-width: 1440px) {
+      padding: 40px 32px;
+    }
+  }
+
+  mat-card-content {
+    width: 100%;
+    padding: 24px 16px;
+    display: block;
+
+    @media (max-width: 374px) {
+      padding: 16px 12px;
+    }
+
+    @media (min-width: 375px) and (max-width: 767px) {
+      padding: 20px 16px;
+    }
+
+    @media (min-width: $tablet) {
+      padding: 28px 24px;
+    }
+
+    @media (min-width: $desktop) {
+      padding: 32px 28px;
+    }
+
+    @media (min-width: 1440px) {
+      padding: 40px 36px;
+    }
+  }
+}
+
+.form-title {
+  width: 100%;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-align: left;
+  display: block;
+
+  @media (max-width: 374px) {
+    font-size: 18px;
+  }
+
+  @media (min-width: 375px) and (max-width: 767px) {
+    font-size: 22px;
+  }
+
+  @media (min-width: $tablet) {
+    font-size: 26px;
+  }
+
+  @media (min-width: $desktop) {
+    font-size: 28px;
+  }
+
+  @media (min-width: 1440px) {
+    font-size: 32px;
+  }
+}
+
+.form-subtitle {
+  width: 100%;
+  margin: 8px 0 0 0;
+  font-size: 12px;
+  opacity: 0.95;
+  font-weight: 400;
+  text-align: left;
+  display: block;
+  line-height: 1.4;
+
+  @media (max-width: 374px) {
+    font-size: 11px;
+    margin-top: 6px;
+  }
+
+  @media (min-width: 375px) and (max-width: 767px) {
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  @media (min-width: $tablet) {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  @media (min-width: $desktop) {
+    font-size: 15px;
+    margin-top: 12px;
+  }
+
+  @media (min-width: 1440px) {
+    font-size: 16px;
+    margin-top: 14px;
+  }
+}
+
+form {
+  width: 100%;
+  position: relative;
+  display: block;
+
+  &.form-pristine {
+    .mat-form-field {
+      .mat-form-field-outline-thick {
+        color: $border-color !important;
+      }
+
+      .mat-form-field-outline {
+        color: $border-color !important;
+      }
+
+      .mat-error {
+        display: none !important;
+      }
+    }
+  }
+}
+
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  border-radius: 8px;
+
+  p {
+    margin-top: 16px;
+    color: $text-dark;
+    font-weight: 500;
+    text-align: center;
+  }
+}
+
+.form-section {
+  width: 100%;
+  margin-bottom: 32px;
+  display: block;
+
+  &:last-of-type {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 374px) {
+    margin-bottom: 24px;
+  }
+
+  @media (min-width: 375px) and (max-width: 767px) {
+    margin-bottom: 28px;
+  }
+
+  @media (min-width: $tablet) {
+    margin-bottom: 36px;
+  }
+
+  @media (min-width: $desktop) {
+    margin-bottom: 40px;
+  }
+
+  @media (min-width: 1440px) {
+    margin-bottom: 48px;
+  }
+}
+
+.section-title {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 700;
+  color: $text-dark;
+  margin: 0 0 14px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid $primary-color;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  @media (max-width: 374px) {
+    font-size: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+
+  @media (min-width: 375px) and (max-width: 767px) {
+    font-size: 13px;
+    margin-bottom: 13px;
+    padding-bottom: 9px;
+  }
+
+  @media (min-width: $tablet) {
+    font-size: 15px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+  }
+
+  @media (min-width: $desktop) {
+    font-size: 16px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+  }
+
+  @media (min-width: 1440px) {
+    font-size: 18px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+  }
+}
+
+// ===== RESPONSIVE GRID SYSTEM =====
+// Column Layout: Mobile 12, Tablet/Desktop 6
+
+.form-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+  margin-bottom: 0;
+
+  @media (max-width: 374px) {
+    gap: 10px;
+  }
+
+  @media (min-width: 375px) and (max-width: 767px) {
+    gap: 12px;
+  }
+
+  @media (min-width: $tablet) {
+    gap: 16px;
+  }
+
+  @media (min-width: $desktop) {
+    gap: 20px;
+  }
+
+  @media (min-width: 1440px) {
+    gap: 24px;
+  }
+}
+
+// Column Span Configuration
+// Mobile: 12 (full width)
+// Tablet: 6 (half width)
+// Desktop: 6 (half width)
+
+.form-field {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  display: block !important;
+  margin: 0 !important;
+  grid-column: span 12;
+  padding: 0 !important;
+
+  // Mobile View (< 375px)
+  @media (max-width: 374px) {
+    grid-column: span 12;
+  }
+
+  // Tablet View (375px - 767px)
+  @media (min-width: 375px) and (max-width: 767px) {
+    grid-column: span 12;
+  }
+
+  // Tablet Large View (768px - 1023px)
+  @media (min-width: $tablet) and (max-width: 1023px) {
+    grid-column: span 6;
+  }
+
+  // Desktop View (1024px - 1439px)
+  @media (min-width: $desktop) and (max-width: 1439px) {
+    grid-column: span 6;
+  }
+
+  // Desktop Large View (1440px+)
+  @media (min-width: 1440px) {
+    grid-column: span 6;
+  }
+
+  ::ng-deep {
+    .mat-form-field-wrapper {
+      width: 100% !important;
+      padding-bottom: 1.25rem !important;
+    }
+
+    .mat-form-field-infix {
+      width: 100% !important;
+      border-top: 0.84375em solid transparent !important;
+    }
+
+    .mat-form-field-label {
+      color: $text-light !important;
+      font-size: 12px !important;
+      width: 100%;
+
+      @media (min-width: 375px) {
+        font-size: 13px !important;
+      }
+
+      @media (min-width: $tablet) {
+        font-size: 14px !important;
+      }
+
+      @media (min-width: $desktop) {
+        font-size: 15px !important;
+      }
+    }
+
+    .mat-form-field-outline {
+      color: $border-color !important;
+      top: 0 !important;
+    }
+
+    .mat-form-field-focused .mat-form-field-outline-thick {
+      color: $primary-color !important;
+    }
+
+    .mat-input-element {
+      width: 100% !important;
+      font-size: 13px !important;
+      color: $text-dark !important;
+      padding: 12px 0 !important;
+      caret-color: $primary-color !important;
+
+      @media (min-width: 375px) {
+        font-size: 14px !important;
+      }
+
+      @media (min-width: $tablet) {
+        font-size: 15px !important;
+      }
+
+      &::placeholder {
+        color: $text-light;
+      }
+    }
+
+    .mat-form-field-hint {
+      font-size: 11px !important;
+      color: $text-light !important;
+      width: 100%;
+
+      @media (min-width: 375px) {
+        font-size: 12px !important;
+      }
+    }
+
+    .mat-error {
+      font-size: 11px !important;
+      color: $error-color !important;
+      width: 100%;
+
+      @media (min-width: 375px) {
+        font-size: 12px !important;
+      }
+
+      @media (min-width: $tablet) {
+        font-size: 13px !important;
+      }
+    }
+
+    .mat-select-trigger {
+      font-size: 13px !important;
+      color: $text-dark !important;
+
+      @media (min-width: $tablet) {
+        font-size: 15px !important;
+      }
+    }
+
+    .mat-form-field-subscript-wrapper {
+      width: 100% !important;
+    }
+
+    .mat-form-field-error-wrapper {
+      width: 100% !important;
+    }
+  }
+}
+
+// Full Width Fields (12 columns on mobile, 6 on tablet/desktop)
+.full-width {
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  grid-column: span 12;  // Mobile: full width
+  padding: 0 !important;
+
+  @media (min-width: 375px) and (max-width: 767px) {
+    grid-column: span 12;  // Mobile: full width
+  }
+
+  @media (min-width: $tablet) and (max-width: 1023px) {
+    grid-column: span 6;   // Tablet: half width
+  }
+
+  @media (min-width: $desktop) and (max-width: 1439px) {
+    grid-column: span 6;   // Desktop: half width
+  }
+
+  @media (min-width: 1440px) {
+    grid-column: span 6;   // Large Desktop: half width
+  }
+}
+
+.success-icon {
+  color: $success-color;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+
+  @media (min-width: $tablet) {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.status-checkbox {
+  width: 100%;
+  padding: 14px 16px;
+  background: $bg-light;
+  border-radius: 8px;
+  border: 1px solid $border-color;
+  display: block;
+  grid-column: span 12;
+
+  @media (max-width: 374px) {
+    padding: 12px 14px;
+  }
+
+  @media (min-width: 375px) and (max-width: 767px) {
+    padding: 13px 15px;
+  }
+
+  @media (min-width: $tablet) {
+    padding: 16px 18px;
+  }
+
+  @media (min-width: $desktop) {
+    padding: 18px 20px;
+  }
+
+  @media (min-width: 1440px) {
+    padding: 20px 22px;
+  }
+
+  ::ng-deep {
+    .mat-checkbox {
+      width: 100%;
+    }
+
+    .mat-checkbox-label {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      margin: 0 !important;
+      cursor: pointer;
+    }
+  }
+
+  mat-hint {
+    width: 100%;
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    color: $text-light;
+
+    @media (min-width: 375px) {
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: $tablet) {
+      font-size: 13px;
+      margin-top: 12px;
+    }
+  }
+}
+
+.checkbox-label {
+  width: 100%;
+  margin-left: 8px;
+  font-weight: 500;
+  color: $text-dark;
+  display: inline-block;
+
+  @media (min-width: $tablet) {
+    margin-left: 12px;
+  }
+}
+
+// ===== FORM ACTIONS SECTION =====
+
+.form-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid $border-color;
+
+  @media (max-width: 374px) {
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 16px;
+  }
+
+  @media (min-width: 375px) and (max-width: 767px) {
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 18px;
+  }
+
+  @media (min-width: $tablet) {
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 36px;
+    padding-top: 24px;
+  }
+
+  @media (min-width: $desktop) {
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 28px;
+  }
+
+  @media (min-width: 1440px) {
+    gap: 20px;
+    margin-top: 48px;
+    padding-top: 32px;
+  }
+
+  button {
+    width: 100%;
+    min-width: auto;
+    height: 36px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 12px;
+    transition: all 0.3s ease;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    @media (max-width: 374px) {
+      height: 36px;
+      font-size: 11px;
+      padding: 0 12px;
+    }
+
+    @media (min-width: 375px) and (max-width: 767px) {
+      height: 38px;
+      font-size: 12px;
+      padding: 0 14px;
+    }
+
+    @media (min-width: $tablet) {
+      width: auto;
+      min-width: 120px;
+      height: 40px;
+      font-size: 13px;
+      padding: 0 20px;
+    }
+
+    @media (min-width: $desktop) {
+      min-width: 140px;
+      height: 44px;
+      font-size: 14px;
+      padding: 0 24px;
+    }
+
+    @media (min-width: 1440px) {
+      min-width: 160px;
+      height: 48px;
+      font-size: 15px;
+      padding: 0 28px;
+    }
+
+    mat-icon {
+      margin-right: 0;
+      margin-left: 0;
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+
+      @media (min-width: $tablet) {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+        margin-right: 8px;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    &:not(:disabled):hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+.btn-cancel {
+  color: $text-dark;
+  border: 1px solid $border-color;
+  background: white;
+
+  &:hover:not(:disabled) {
+    background-color: $bg-light;
+    border-color: $text-light;
+  }
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, $primary-color 0%, #4f46e5 100%);
+  color: white;
+  border: none;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+  }
+}
+
+// ===== VALIDATION ERROR STYLING =====
+// Fix red validation error display - AGGRESSIVE FIX
+
+::ng-deep {
+  // Hide ALL red error colors by default
+  .mat-form-field {
+    // Default state - no red
+    .mat-form-field-outline-thick {
+      color: $border-color !important;
+    }
+
+    .mat-form-field-outline {
+      color: $border-color !important;
+    }
+
+    // Only show red if BOTH touched AND invalid
+    &.ng-touched.ng-invalid {
+      .mat-form-field-outline-thick {
+        color: $error-color !important;
+      }
+
+      .mat-form-field-outline {
+        color: $error-color !important;
+      }
+    }
+
+    // Force hide red for pristine fields
+    &.ng-pristine {
+      .mat-form-field-outline-thick {
+        color: $border-color !important;
+      }
+
+      .mat-form-field-outline {
+        color: $border-color !important;
+      }
+    }
+
+    // Force hide red for untouched fields
+    &.ng-untouched {
+      .mat-form-field-outline-thick {
+        color: $border-color !important;
+      }
+
+      .mat-form-field-outline {
+        color: $border-color !important;
+      }
+    }
+
+    // Pristine and untouched = definitely no red
+    &.ng-pristine.ng-untouched {
+      .mat-form-field-outline-thick {
+        color: $border-color !important;
+      }
+
+      .mat-form-field-outline {
+        color: $border-color !important;
+      }
+
+      .mat-form-field-label {
+        color: $text-light !important;
+      }
+    }
+
+    // Hide error messages
+    &.ng-pristine.ng-untouched .mat-error {
+      display: none !important;
+    }
+
+    // Focus state - blue color
+    &.mat-focused .mat-form-field-outline-thick {
+      color: $primary-color !important;
+    }
+  }
+
+  // Ensure error messages only show when needed
+  .mat-error {
+    display: block !important;
+    width: 100% !important;
+    visibility: visible !important;
+  }
+
+  .mat-form-field-error-wrapper {
+    display: block !important;
+    width: 100% !important;
+    position: relative !important;
+    visibility: visible !important;
+  }
+
+  // Hide errors for fresh/pristine forms
+  .ng-pristine.ng-untouched .mat-form-field-error {
+    display: none !important;
+  }
+
+  // Input focus color
+  .mat-form-field:not(.mat-form-field-invalid).mat-form-field:focus-within {
+    .mat-form-field-outline-thick {
+      color: $primary-color !important;
+    }
+  }
+}

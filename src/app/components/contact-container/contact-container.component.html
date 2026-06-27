@@ -1,0 +1,17 @@
+<!-- src/app/components/task-2-contact-form/contact-container/contact-container.component.html -->
+
+<div class="container-wrapper">
+  <!-- Form Section -->
+  <app-contact-form
+    [contactToEdit]="selectedContact"
+    [isLoading]="isLoading"
+    (contactSaved)="onContactSaved()"
+    (cancelEdit)="onCancelEdit()"
+  ></app-contact-form>
+
+  <!-- Contacts List Section -->
+  <app-contact-list
+    [isLoading]="isLoading"
+    (editContact)="onEditContact($event)"
+  ></app-contact-list>
+</div>

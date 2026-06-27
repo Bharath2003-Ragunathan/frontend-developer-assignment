@@ -1,0 +1,29 @@
+// src/app/components/task-2-contact-form/contact-container/contact-container.component.scss
+
+.container-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 32px;
+
+  @media (min-width: 768px) {
+    gap: 40px;
+    padding-bottom: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    gap: 48px;
+    padding-bottom: 48px;
+  }
+}
+
+app-contact-form {
+  display: block;
+  width: 100%;
+}
+
+app-contact-list {
+  display: block;
+  width: 100%;
+}

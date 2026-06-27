@@ -1,0 +1,235 @@
+<div class="campaign-container">
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <span class="breadcrumb-item">Email Marketing Message</span>
+    <span class="breadcrumb-separator">›</span>
+    <span class="breadcrumb-item active">Campaign Message</span>
+  </div>
+
+  <mat-card class="campaign-card">
+    <!-- Card Header -->
+    <mat-card-header class="campaign-header">
+      <div class="header-content">
+        <mat-checkbox class="checkbox-title"></mat-checkbox>
+        <div class="header-text">
+          <h2 class="campaign-title">Customize Your Message</h2>
+          <p class="campaign-subtitle">
+            Fill in the required details based on your selected template to complete the message setup.
+          </p>
+        </div>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content class="campaign-content">
+      <form [formGroup]="campaignForm" (ngSubmit)="onSubmit()">
+
+        <!-- Campaign Meta Information -->
+        <div class="meta-section">
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Template Name</span>
+              <span class="meta-value">{{ campaignForm.get('campaignName')?.value || 'Dined S06' }}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Template ID</span>
+              <span class="meta-value">S79052561093</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Message Type</span>
+              <span class="meta-value">Text and Rich Media</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Language</span>
+              <span class="meta-value">{{ campaignForm.get('language')?.value || 'English' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Header Section -->
+        <div class="form-section content-section">
+          <h3 class="section-title">Header</h3>
+
+          <div class="form-grid">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Image URL</mat-label>
+              <input matInput type="text" formControlName="imageUrl" placeholder="https://" />
+              <mat-icon matPrefix>image</mat-icon>
+              <mat-hint>Link to supported file format .jpg, .jpeg, .png, .gif up to 800KB. Recommended: 1024 x 600px</mat-hint>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Video URL</mat-label>
+              <input matInput type="text" formControlName="videoUrl" placeholder="https://" />
+              <mat-icon matPrefix>video_library</mat-icon>
+              <mat-hint>Link to supported file format .mp4 up to 50 MB. Recommended: 1024 x 600px</mat-hint>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Document URL</mat-label>
+              <input matInput type="text" formControlName="documentUrl" placeholder="https://" />
+              <mat-icon matPrefix>description</mat-icon>
+              <mat-hint>Link to supported file format. PDF up to 50MB</mat-hint>
+            </mat-form-field>
+          </div>
+
+          <!-- Location Section -->
+          <div class="location-section">
+            <h4 class="subsection-title">Location / Coordinates</h4>
+            <div class="location-grid">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Latitude</mat-label>
+                <input matInput type="number" formControlName="locationLatitude" />
+                <mat-hint>Between -90 and 90</mat-hint>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Longitude</mat-label>
+                <input matInput type="number" formControlName="locationLongitude" />
+                <mat-hint>Between -180 and 180</mat-hint>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <!-- Message Section -->
+        <div class="form-section message-section">
+          <h3 class="section-title">Message</h3>
+
+          <!-- Variable 1 -->
+          <div class="message-part">
+            <h4 class="subsection-title">Variable [1]</h4>
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Enter variable content</mat-label>
+              <input matInput type="text" formControlName="messageVariableOne" />
+              <button mat-icon-button matSuffix type="button" (click)="refreshVariable(1)" [attr.aria-label]="'Refresh variable 1'">
+                <mat-icon>refresh</mat-icon>
+              </button>
+            </mat-form-field>
+          </div>
+
+          <!-- Variable 2 -->
+          <div class="message-part">
+            <h4 class="subsection-title">Variable [2]</h4>
+            <div class="variable-wrapper">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Enter variable content</mat-label>
+                <input matInput type="text" formControlName="messageVariableTwo" 
+                  (focus)="openVariableDropdown()" />
+                <button mat-icon-button matSuffix type="button" (click)="refreshVariable(2)" [attr.aria-label]="'Refresh variable 2'">
+                  <mat-icon>refresh</mat-icon>
+                </button>
+              </mat-form-field>
+
+              <!-- Variable Dropdown -->
+              <div class="variable-dropdown" *ngIf="showVariableDropdown" @fadeInOut>
+                <div class="dropdown-header">
+                  <h5>Select Attributes</h5>
+                  <button mat-icon-button type="button" (click)="closeVariableDropdown()" class="close-btn">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+
+                <div class="dropdown-search">
+                  <mat-form-field appearance="outline" class="search-field">
+                    <mat-label>Search</mat-label>
+                    <mat-icon matPrefix>search</mat-icon>
+                    <input matInput type="text" placeholder="Search Standard Attributes" 
+                      [(ngModel)]="searchText" [ngModelOptions]="{ standalone: true }" />
+                  </mat-form-field>
+                </div>
+
+                <div class="dropdown-tabs">
+                  <button class="tab-button" [class.active]="selectedTab === 'standard'"
+                    (click)="selectedTab = 'standard'" type="button">
+                    Standard
+                  </button>
+                  <button class="tab-button" [class.active]="selectedTab === 'custom'" 
+                    (click)="selectedTab = 'custom'" type="button">
+                    Custom
+                  </button>
+                </div>
+
+                <div class="dropdown-items">
+                  <label class="dropdown-item" *ngFor="let attr of filteredAttributes">
+                    <input type="checkbox" (change)="selectAttribute(attr)" />
+                    <span>{{ attr }}</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buttons Section -->
+        <div class="form-section buttons-section">
+          <h3 class="section-title">Buttons</h3>
+
+          <div class="buttons-grid">
+            <div class="button-item">
+              <h4 class="subsection-title">"Yes" button payload</h4>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Enter the payload</mat-label>
+                <input matInput type="text" formControlName="buttonTextOne" />
+                <button mat-icon-button matSuffix type="button" class="info-btn">
+                  <mat-icon>info</mat-icon>
+                </button>
+              </mat-form-field>
+            </div>
+
+            <div class="button-item">
+              <div class="button-header">
+                <h4 class="subsection-title">"No" button payload</h4>
+                <span class="char-count">{{ (f['buttonTextTwo'].value || '').length }}/128</span>
+              </div>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Enter the payload</mat-label>
+                <input matInput type="text" formControlName="buttonTextTwo" maxlength="128" />
+                <button mat-icon-button matSuffix type="button" class="info-btn">
+                  <mat-icon>info</mat-icon>
+                </button>
+              </mat-form-field>
+            </div>
+
+            <div class="button-item">
+              <div class="button-header">
+                <h4 class="subsection-title">"Unsubscribe" button payload</h4>
+                <span class="char-count">{{ (f['buttonTextThree'].value || '').length }}/128</span>
+              </div>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Enter the payload</mat-label>
+                <input matInput type="text" formControlName="buttonTextThree" maxlength="128" />
+                <button mat-icon-button matSuffix type="button" class="info-btn">
+                  <mat-icon>info</mat-icon>
+                </button>
+              </mat-form-field>
+            </div>
+
+            <div class="button-item">
+              <div class="button-header">
+                <h4 class="subsection-title">"Visit website" URL parameter</h4>
+                <span class="char-count">{{ (f['urlParameter'].value || '').length }}/128</span>
+              </div>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Enter the payload</mat-label>
+                <input matInput type="text" formControlName="urlParameter" maxlength="128" />
+                <button mat-icon-button matSuffix type="button" class="info-btn">
+                  <mat-icon>info</mat-icon>
+                </button>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="form-actions">
+          <button type="button" mat-stroked-button class="btn-cancel" (click)="onReset()">
+            Cancel
+          </button>
+          <button type="submit" mat-raised-button color="primary" class="btn-submit" [disabled]="campaignForm.invalid">
+            Done composing
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

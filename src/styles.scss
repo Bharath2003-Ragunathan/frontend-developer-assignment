@@ -1,1 +1,20 @@
 /* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+html {
+  @include mat.theme((
+    color: mat.$azure-palette,
+    typography: Roboto,
+    density: 0
+  ));
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+@import '@angular/material/prebuilt-themes/azure-blue.css';
